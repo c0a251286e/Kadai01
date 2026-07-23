@@ -31,6 +31,10 @@ def main():
         screen.blit(bg_img_flipped, [1600 - x, 0])
         screen.blit(bg_img, [3200 - x, 0])
 
+        # --- 演習1の実装 ---
+        # 何もキーを押していなくても常に左へ流れる（-1）
+        kk_rct.move_ip(-1, 0)
+
         key_lst = pg.key.get_pressed()
         if key_lst[pg.K_UP]:
             kk_rct.move_ip(0, -1)
@@ -39,7 +43,7 @@ def main():
         if key_lst[pg.K_LEFT]:
             kk_rct.move_ip(-1, 0)
         if key_lst[pg.K_RIGHT]:
-            kk_rct.move_ip(1, 0)
+            kk_rct.move_ip(2, 0)  # 最初から-1されているので +2 すると右へ +1 進む
 
         screen.blit(kk_img, kk_rct)
         pg.display.update()
